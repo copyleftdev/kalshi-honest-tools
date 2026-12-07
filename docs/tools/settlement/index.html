@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settlement Explainer — Oddly Exact</title><meta name="description" content="How Kalshi markets settle, in plain English, from the official contract rules.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head><body>
+<div class="accentbar"></div>
+<div class="wrap"><header class="site">
+  <a class="brand" href="../../">Oddly Exact <span class="dot">&#9670;</span></a>
+  <nav><a href="../../tools/fee-breakeven/">Fee calc</a><a href="../../tools/settlement/">Settlement</a><a href="../../learn/how-kalshi-works/">How it works</a></nav>
+</header></div>
+<main class="wrap">
+<section class="page">
+  <h1 style="font-size:34px">Settlement Explainer</h1>
+  <p class="lead">How a market decides who wins &mdash; in plain English, quoted from Kalshi&rsquo;s
+  own contract rules. Knowing the settlement <em>source</em> is half of understanding any market.</p>
+  <input id="q" type="text" placeholder="Filter (e.g. bitcoin, weather, nfl)"
+    style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;margin:8px 0 4px">
+  <div class="slist" id="list">Loading&hellip;</div>
+  <p style="color:var(--faint);font-size:13px;margin-top:16px" id="src"></p>
+<script>
+fetch('../../data/settlement.json').then(function(r){return r.json();}).then(function(d){
+  var L=document.getElementById('list');
+  document.getElementById('src').textContent='Source: '+d.source+' · generated '+d.generated;
+  function render(f){
+    L.innerHTML='';
+    var rows=d.series.filter(function(s){
+      if(!f) return true; var h=(s.title+' '+(s.category||'')+' '+s.series).toLowerCase();
+      return h.indexOf(f.toLowerCase())>=0;});
+    if(!rows.length){L.innerHTML='<p style="color:var(--faint)">No markets match.</p>';return;}
+    rows.forEach(function(s){
+      var div=document.createElement('div');div.className='srow';
+      var terms=s.terms_url?(' &middot; <a href="'+s.terms_url+'" rel="nofollow">contract terms</a>'):'';
+      div.innerHTML='<div class="cat">'+(s.category||'')+' &middot; '+s.series+'</div>'+
+        '<div class="t">'+s.title+'</div>'+
+        '<div class="r">'+(s.settlement_plain||'See contract terms.')+terms+'</div>';
+      L.appendChild(div);
+    });
+  }
+  render('');
+  document.getElementById('q').addEventListener('input',function(e){render(e.target.value);});
+}).catch(function(){document.getElementById('list').innerHTML=
+  '<p style="color:var(--faint)">Could not load settlement data.</p>';});
+</script>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+  <p class="disc">Some links here are Kalshi referral links; signing up through one may earn the
+  author a referral credit at no cost to you. Nothing here is a recommendation to trade &mdash;
+  trading carries real risk of loss. Figures are computed exactly; settlement text is quoted from
+  Kalshi&rsquo;s public contract rules.</p>
+  <a class="cta" href="https://kalshi.com/r/b01578a7-ae25-4fe8-9fa5-07d8f1c4064e?utm_campaign=referral&utm_medium=settlement" rel="nofollow sponsored">Open a Kalshi account &rarr;</a>
+  <p style="margin-top:16px">&copy; 2026 Oddly Exact &middot; built by
+  <a href="https://github.com/copyleftdev">copyleftdev</a> &middot; MIT &middot;
+  <a href="https://github.com/copyleftdev/kalshi-honest-tools">source</a></p>
+</div></footer>
+</body></html>

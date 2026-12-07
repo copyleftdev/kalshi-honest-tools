@@ -1,0 +1,84 @@
+{
+  "generated": "2026-12-07",
+  "source": "kalshi public API rules_primary",
+  "series": [
+    {
+      "series": "KXBTC15M",
+      "title": "BTC 15 min",
+      "category": "Crypto",
+      "terms_url": "https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf",
+      "settlement_sources": [
+        {
+          "name": "CF Benchmarks",
+          "url": "https://www.cfbenchmarks.com/"
+        }
+      ],
+      "settlement_plain": "If the simple average of the sixty seconds of CF Benchmarks' BRTI before 12:00 AM EST on Dec 8, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BRTI before 11:45 PM EST on December 7, 2026, then the market resolves to Yes."
+    },
+    {
+      "series": "KXETHD",
+      "title": "Ethereum price Above/below",
+      "category": "Crypto",
+      "terms_url": "https://assets.kalshi.com/regulatory/product-certifications/ETH.pdf",
+      "settlement_sources": [
+        {
+          "name": "CF Benchmarks",
+          "url": "https://www.cfbenchmarks.com/data/indices/ETHUSD_RTI"
+        }
+      ],
+      "settlement_plain": "If the simple average of the sixty seconds of CF Benchmarks' Ethereum Real-Time Index (ERTI) before 12 AM EST is above 999.99 at 12 AM EST on Dec 9, 2026, then the market resolves to Yes."
+    },
+    {
+      "series": "KXHIGHNY",
+      "title": "Highest temperature in NYC",
+      "category": "Climate and Weather",
+      "terms_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "settlement_plain": "If the maximum temperature recorded at New York City (CLINYC) for Dec 8, 2026, is greater than 52\u00b0 fahrenheit according to The Weather Company, then the market resolves to Yes."
+    },
+    {
+      "series": "KXCPIYOY",
+      "title": "Inflation",
+      "category": "Economics",
+      "terms_url": "https://assets.kalshi.com/regulatory/product-certifications/YOYCPI.pdf",
+      "settlement_sources": [
+        {
+          "name": "Bureau of Labor Statistics",
+          "url": "https://www.bls.gov/cpi/"
+        }
+      ],
+      "settlement_plain": "If the Consumer Price Index (CPI) increases by more than 5.0% in the twelve months ending December 2026 (as represented by the one-decimal place value reported by the Bureau of Labor Statistics), then the market resolves to Yes."
+    },
+    {
+      "series": "KXNFLGAME",
+      "title": "NFL Game",
+      "category": "Sports",
+      "terms_url": "https://assets.kalshi.com/regulatory/product-certifications/FOOTBALLGAMEWIN.pdf",
+      "settlement_sources": [
+        {
+          "name": "the Governing League",
+          "url": "https://www.nfl.com/"
+        }
+      ],
+      "settlement_plain": "If Pittsburgh wins the Pittsburgh vs Jacksonville Pro Football game originally scheduled for Dec 14, 2026, then the market resolves to Yes."
+    },
+    {
+      "series": "KXGOLDD",
+      "title": "Gold Daily",
+      "category": "Commodities",
+      "terms_url": "https://assets.kalshi.com/regulatory/product-certifications/COMMODITIES.pdf",
+      "settlement_sources": [
+        {
+          "name": "Pyth - Gold",
+          "url": "https://app.pyth.com/explore/Metal.Index.1OZGOLD%2FUSD?returnUrl=%2Fexplore%2Fall%3Fsearch%3D3712%26state%3Dstable"
+        }
+      ],
+      "settlement_plain": "If the close price of the 1-minute candlestick for gold on December 08, 2026 at 5:00 PM EST is above 3966 USD/t.oz, then the market resolves to Yes."
+    }
+  ]
+}

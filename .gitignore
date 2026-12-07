@@ -1,0 +1,19 @@
+# secrets — must NEVER be in this public repo
+.env
+.env.*
+*.key
+*.pem
+creds*
+*secret*
+*credentials*
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# qa / build scratch
+.qa/
+node_modules/
+__pycache__/
+*.pyc
