@@ -27,7 +27,38 @@ header.site{display:flex;align-items:center;justify-content:space-between;paddin
 .brand .dot{color:var(--accent)}
 nav a{color:var(--muted);font-size:14px;font-weight:600;margin-left:20px}
 nav a:hover{color:var(--ink);text-decoration:none}
-.hero{padding:64px 0 36px}
+.hero{padding:34px 0 16px}
+.herogrid{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.18fr);gap:30px;align-items:center}
+.herotext h1{margin-top:6px}
+.herocta{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap}
+.scrollhint{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--faint)}
+.scene-root{--p:0}
+.iso{width:100%;height:auto;display:block;overflow:visible}
+.iso .grid line{stroke:#D9D4C8;stroke-width:1}
+.iso .avenues .flow{stroke:#2BB488;stroke-width:1.4;stroke-dasharray:3 9;animation:dashflow 1.3s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-24}}
+.iso path{stroke-linejoin:round}
+.iso .skbox{stroke:#B4AEA1;stroke-width:1}
+.iso .skbox.f-top{fill:#FFFFFF}.iso .skbox.f-left{fill:#F1EFE9}.iso .skbox.f-right{fill:#E6E2D9}
+.iso .hx{stroke:#0A5C41;stroke-width:1.3}
+.iso .hx.f-top{fill:#E9F8F1}.iso .hx.f-left{fill:#C6EBDC}.iso .hx.f-right{fill:#A6DEC9}
+.iso .slab{transform:translateY(calc(var(--i) * var(--p) * -17px));transition:transform .09s linear}
+.iso .float{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.iso .anno{opacity:var(--p);transition:opacity .25s}
+.iso .anno line{stroke:#15171C;stroke-width:1}
+.iso .anno text{fill:#15171C;font:600 11px ui-monospace,Menlo,monospace}
+.iso .anno .em{fill:#0A5C41;font-weight:700}
+.iso .tick line{stroke:#15171C;stroke-width:1}
+.iso .tick text{fill:#5B6069;font:600 10px ui-monospace,Menlo,monospace}
+.iso .axislabel{fill:#5B6069;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:1px}
+.iso .bead{fill:#0E7A57}
+.iso .titleblock rect{fill:#FFFFFF;stroke:#15171C;stroke-width:1}
+.iso .titleblock line{stroke:#15171C;stroke-width:1}
+.iso .titleblock text{fill:#15171C;font:700 9.5px ui-monospace,Menlo,monospace;letter-spacing:.3px}
+.iso .titleblock .sub{fill:#5B6069;font-weight:600}
+@media (prefers-reduced-motion: reduce){.iso .avenues .flow{animation:none}.iso .float{animation:none}.iso .slab{transition:none}}
+@media (max-width:820px){.herogrid{grid-template-columns:1fr;gap:6px}.scene-root{max-width:540px;margin:8px auto 0}.sub{max-width:none}}
 .eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;margin:0 0 14px}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-1px;margin:0;font-weight:800}
 h1 em{font-style:normal;color:var(--accent)}
@@ -99,13 +130,93 @@ def shell(root, title, desc, body, medium):
 </div></footer>
 </body></html>"""
 
+def iso_scene():
+    W,H,ZH = 30,15,25
+    ox,oy = 300,345
+    def s(x,y,z): return (ox+(x-y)*W, oy+(x+y)*H - z*ZH)
+    def poly(pts): return "M"+" L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in pts)+" Z"
+    def box(x0,x1,y0,y1,z0,z1,cls):
+        top=[s(x0,y0,z1),s(x1,y0,z1),s(x1,y1,z1),s(x0,y1,z1)]
+        right=[s(x1,y0,z0),s(x1,y1,z0),s(x1,y1,z1),s(x1,y0,z1)]
+        left=[s(x0,y1,z0),s(x1,y1,z0),s(x1,y1,z1),s(x0,y1,z1)]
+        return (f'<path class="{cls} f-left" d="{poly(left)}"/>'
+                f'<path class="{cls} f-right" d="{poly(right)}"/>'
+                f'<path class="{cls} f-top" d="{poly(top)}"/>')
+    o=['<svg class="iso" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">','<g class="float">']
+    gmin,gmax=-3,4
+    gl=[]
+    for gx in range(gmin,gmax+1):
+        a=s(gx,gmin,0); b=s(gx,gmax,0); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>')
+    for gy in range(gmin,gmax+1):
+        a=s(gmin,gy,0); b=s(gmax,gy,0); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>')
+    o.append('<g class="grid">'+''.join(gl)+'</g>')
+    av=[(s(gmin,0,0),s(gmax,0,0)),(s(0,gmin,0),s(0,gmax,0))]
+    o.append('<g class="avenues">'+''.join(f'<line class="flow" x1="{p[0][0]:.1f}" y1="{p[0][1]:.1f}" x2="{p[1][0]:.1f}" y2="{p[1][1]:.1f}"/>' for p in av)+'</g>')
+    o.append('<g class="beads">'+''.join(f'<circle class="bead" r="2.6"><animateMotion dur="3.2s" repeatCount="indefinite" path="M{p[0][0]:.1f},{p[0][1]:.1f} L{p[1][0]:.1f},{p[1][1]:.1f}"/></circle>' for p in av)+'</g>')
+    sky=[(-3,-2,2.4),(-2,2,1.2),(2,-3,1.7),(3,-1,2.8),(2,3,1.1),(-3,3,1.5),(4,1,2.1)]
+    sky.sort(key=lambda t:(t[0]+t[1]))
+    o.append(''.join('<g class="sky">'+box(gx,gx+1,gy,gy+1,0,h,"skbox")+'</g>' for gx,gy,h in sky))
+    hx0,hx1,hy0,hy1=-0.1,1.1,-0.1,1.1
+    K,th=5,0.62
+    o.append('<g class="stack">'+''.join(f'<g class="slab" style="--i:{i}">'+box(hx0,hx1,hy0,hy1,i*th,i*th+th*0.8,"hx")+'</g>' for i in range(K))+'</g>')
+    bx,by=s(hx0,hy1,0); topz=K*th; xr=bx-46; topy=by-topz*ZH
+    zc=[f'<line x1="{xr:.1f}" y1="{by:.1f}" x2="{xr:.1f}" y2="{topy:.1f}"/>']
+    for frac,lab in [(0,"0"),(0.25,"25"),(0.5,"50"),(0.75,"75"),(1,"100")]:
+        ty=by-frac*topz*ZH
+        zc.append(f'<line x1="{xr-5:.1f}" y1="{ty:.1f}" x2="{xr:.1f}" y2="{ty:.1f}"/>')
+        zc.append(f'<text x="{xr-8:.1f}" y="{ty+3.5:.1f}" text-anchor="end">{lab}</text>')
+    zc.append(f'<text class="axislabel" x="{xr-8:.1f}" y="{topy-12:.1f}" text-anchor="end">P %</text>')
+    o.append('<g class="tick">'+''.join(zc)+'</g>')
+    def anno(zz,label,em=False):
+        px,py=s(hx1,hy0,zz); lx=px+70
+        cls=' class="em"' if em else ''
+        return (f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{lx-6:.1f}" y2="{py:.1f}"/>'
+                f'<circle class="bead" cx="{px:.1f}" cy="{py:.1f}" r="2.3"/>'
+                f'<text{cls} x="{lx:.1f}" y="{py+3.5:.1f}">{label}</text>')
+    an=[anno(K*th-0.2,"100% &middot; settles YES $1.00"),
+        anno(K*th*0.5,"PRICE = PROBABILITY",em=True),
+        anno(0.3,"0% &middot; settles NO $0.00")]
+    o.append('<g class="anno">'+''.join(an)+'</g>')
+    o.append('</g>')
+    tx0,ty0,tx1,ty1=372,382,596,470
+    tb=['<g class="titleblock">',f'<rect x="{tx0}" y="{ty0}" width="{tx1-tx0}" height="{ty1-ty0}"/>',
+        f'<line x1="{tx0}" y1="{ty0+22}" x2="{tx1}" y2="{ty0+22}"/>',
+        f'<text x="{tx0+10}" y="{ty0+15}">ODDLY EXACT</text>',
+        f'<text class="sub" x="{tx0+10}" y="{ty0+38}">FIG.01 &mdash; PROBABILITY CITY</text>',
+        f'<text class="sub" x="{tx0+10}" y="{ty0+54}">PROJ &middot; DIMETRIC 2:1</text>',
+        f'<text class="sub" x="{tx0+10}" y="{ty0+70}">UNITS &middot; EXACT &cent; &middot; SCALE 1:1</text>','</g>']
+    o.append(''.join(tb))
+    o.append('</svg>')
+    return ''.join(o)
+
+HERO_JS = """
+<script>
+(function(){
+ var sc=document.getElementById('scene'); if(!sc) return;
+ var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(rm){ sc.style.setProperty('--p','0.6'); return; }
+ function upd(){ var vh=window.innerHeight||800;
+   var p=Math.min(1,Math.max(0,(window.scrollY)/(vh*0.7)));
+   sc.style.setProperty('--p',p.toFixed(3)); }
+ window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+})();
+</script>
+"""
+
 # ---------- home ----------
 home = """
 <section class="hero">
-  <p class="eyebrow">Honest Kalshi Tools</p>
-  <h1>The tools that tell you the <em>truth</em> about the odds.</h1>
-  <p class="sub">No signals, no &ldquo;guaranteed wins,&rdquo; no hype &mdash; just the exact math.
-  What a trade really costs, the win-rate it actually needs, and how a market truly settles.</p>
+  <div class="herogrid">
+    <div class="herotext">
+      <p class="eyebrow">Honest Kalshi Tools</p>
+      <h1>The tools that tell you the <em>truth</em> about the odds.</h1>
+      <p class="sub">A synthetic city of probability &mdash; and the exact math to navigate it.
+      No signals, no hype: what a trade really costs, the win-rate it needs, and how a market settles.</p>
+      <div class="herocta"><a class="cta" href="tools/fee-breakeven/">Open the calculator &rarr;</a>
+      <span class="scrollhint">scroll &mdash; the stack cracks open &darr;</span></div>
+    </div>
+    <div class="scene-root" id="scene">__SCENE__</div>
+  </div>
 </section>
 <div class="cards">
   <a class="card" href="tools/fee-breakeven/"><h3>Fee &amp; Breakeven Calculator</h3>
@@ -118,7 +229,9 @@ home = """
     <p>Fees, order types, credits &mdash; and an honest look at why the popular 85&cent;-favorite
     bots aren&rsquo;t the free money they look like.</p><span class="go">Read &rarr;</span></a>
 </div>
+__HEROJS__
 """
+home = home.replace("__SCENE__", iso_scene()).replace("__HEROJS__", HERO_JS)
 
 # ---------- fee calculator ----------
 fee = """
