@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How Kalshi Actually Works — Oddly Exact</title><meta name="description" content="Fees, makers vs takers, credits, and why 85-cent-favorite bots lose. An honest guide.">
+<title>How Kalshi Actually Works · Oddly Exact</title><meta name="description" content="Fees, makers vs takers, credits, and why 85-cent-favorite bots lose. An honest guide.">
 <link rel="stylesheet" href="../../assets/style.css?v=4">
 </head><body>
 <div class="accentbar"></div>
@@ -11,58 +11,58 @@
 <main class="wrap">
 <section class="page">
   <h1 style="font-size:34px">How Kalshi Actually Works</h1>
-  <p class="lead">A plain, no-sales-pitch walkthrough of the mechanics that decide whether you
-  make or lose money &mdash; the parts most &ldquo;strategy&rdquo; videos skip.</p>
+  <p class="lead">The handful of basics that decide whether you make or lose money on Kalshi,
+  written plainly. These are the parts the &ldquo;strategy&rdquo; videos tend to skip.</p>
 
-  <h2>Prices are probabilities</h2>
-  <p>A contract that settles to $1 if an event happens and $0 if it doesn&rsquo;t will trade near the
-  market&rsquo;s estimate of that probability. An 85&cent; price means the market thinks it&rsquo;s about
-  85% likely. That&rsquo;s the first thing to internalise: <b>the price already is the forecast.</b></p>
+  <h2>The price is the odds</h2>
+  <p>A Kalshi contract pays $1 if the thing happens and $0 if it doesn&rsquo;t. So the price is really
+  just the odds in cents. If a contract costs 85&cent;, the market is saying it&rsquo;s about 85% likely.
+  The price is already the prediction, before you do anything.</p>
 
-  <h2>Fees, and why they decide everything</h2>
-  <p>The trading fee is <span class="mono">0.07 &times; contracts &times; price &times; (1&minus;price)</span>,
-  rounded up to the next cent. It&rsquo;s biggest in the middle (near 50&cent;) and smallest near the
-  edges. Small per trade &mdash; but it sets the bar you must clear on <em>every</em> trade. Use the
-  <a href="../../tools/fee-breakeven/">fee calculator</a> to see it on a real position.</p>
+  <h2>The fee is small, but it&rsquo;s always there</h2>
+  <p>You pay a small fee on every trade. It&rsquo;s biggest on coin-flip markets near 50&cent; and shrinks
+  toward the edges. Small as it is, you have to beat it on every single trade, so it adds up when you
+  trade a lot. The <a href="../../tools/fee-breakeven/">calculator</a> shows it on a real position.
+  <span class="mono" style="color:var(--faint);font-size:13px">(fee = 0.07 &times; contracts &times; price &times; (1&minus;price), rounded up to a cent)</span></p>
 
-  <h2>Makers vs takers</h2>
-  <p>Take a resting order (cross the spread) and you&rsquo;re a <b>taker</b>. Post an order and wait to
-  be filled and you&rsquo;re a <b>maker</b>. Makers often pay lower or no fees &mdash; but they take on the
-  risk that the market moves against the order before it fills.</p>
+  <h2>Two ways to trade: maker or taker</h2>
+  <p>If you buy at a price that&rsquo;s already sitting on the board, you&rsquo;re a <b>taker</b>. If you post
+  your own price and wait for someone to meet it, you&rsquo;re a <b>maker</b>. Makers often pay lower fees,
+  sometimes none, but they take the risk that the price moves before anyone fills them.</p>
 
   <div class="myth">
-    <h3 class="s">The &ldquo;high-probability 85&cent; farmer&rdquo; trap</h3>
-    <p>A popular pitch: buy the 85&cent; favorite over and over, win ~85% of the time, collect. It
-    feels like free money. It isn&rsquo;t, and here&rsquo;s the exact reason.</p>
+    <h3 class="s">Why the 85&cent; &ldquo;sure thing&rdquo; bots lose</h3>
+    <p>You&rsquo;ll see this one everywhere: buy the 85&cent; favorite over and over, win about 85% of the
+    time, pocket the difference. It looks like free money. It isn&rsquo;t, and here&rsquo;s why.</p>
     <ul class="clean">
-      <li>At an 85&cent; price, your <b>breakeven win-rate is already ~85%</b> &mdash; by construction.
-      The price <em>is</em> the probability.</li>
-      <li>So winning 85% of the time is <b>roughly break-even before fees</b>, and the rounded fee
-      pushes it <b>negative</b>.</li>
-      <li>You win small and often, then lose big occasionally. A handful of the ~15% losses erases
-      many wins. The equity curve climbs smoothly &mdash; then drops.</li>
-      <li>High hit-rate is <b>not</b> edge. Edge is a price that&rsquo;s wrong, not a favorite that&rsquo;s
-      likely. If the price is fair, no amount of repetition creates profit.</li>
+      <li>If you pay 85&cent;, you already need to win about 85% of the time just to get your money
+      back. Remember, the price is the odds.</li>
+      <li>So winning 85% of the time barely breaks even, and the fee tips it into a loss.</li>
+      <li>You win small over and over, then take one big loss. A few of those losses wipe out a long
+      string of wins. Your balance creeps up, then drops off a cliff.</li>
+      <li>Winning often isn&rsquo;t the same as having an edge. An edge means the price is wrong. A
+      favorite being likely to win isn&rsquo;t a wrong price, and repeating a fair bet forever still earns
+      you nothing.</li>
     </ul>
-    <p>Check it yourself: put 85 into the <a href="../../tools/fee-breakeven/">calculator</a> and watch
-    the breakeven land right on top of the price.</p>
+    <p>Try it: type 85 into the <a href="../../tools/fee-breakeven/">calculator</a> and watch the
+    breakeven land right on top of the price.</p>
   </div>
 
-  <h2>Credits and bonuses aren&rsquo;t always cash</h2>
-  <p>Sign-up and referral rewards are often issued as <b>trading credits</b> with conditions &mdash;
-  you may have to trade the credited amount before it can be withdrawn. Worth having, but read what
-  &ldquo;up to $X&rdquo; actually means before counting it.</p>
+  <h2>Credits and bonuses usually aren&rsquo;t cash</h2>
+  <p>Sign-up and referral rewards normally come as trading credit, not money you can withdraw. Often
+  you have to bet that credit first before any of it can come out. Worth taking, just read what
+  &ldquo;up to $X&rdquo; really means before you count on it.</p>
 
-  <div class="callout">The honest summary: Kalshi is a well-priced market. Beating it is a research
-  problem, not a trick. These tools won&rsquo;t hand you an edge &mdash; they&rsquo;ll stop you losing to the
-  things nobody warned you about.</div>
+  <div class="callout">The honest version: Kalshi prices things pretty well. Beating it is real work,
+  not a trick. These tools won&rsquo;t hand you an edge. What they&rsquo;ll do is keep you from losing to the
+  stuff nobody bothered to explain.</div>
 </section>
 </main>
 <footer class="site"><div class="wrap">
-  <p class="disc">Some links here are Kalshi referral links; signing up through one may earn the
-  author a referral credit at no cost to you. Nothing here is a recommendation to trade &mdash;
-  trading carries real risk of loss. Figures are computed exactly; settlement text is quoted from
-  Kalshi&rsquo;s public contract rules.</p>
+  <p class="disc">Some links here are Kalshi referral links. If you sign up through one, the author
+  may get a referral credit at no cost to you. Nothing here is advice to trade, and trading can lose
+  you money. The numbers are exact, and the settlement text comes straight from Kalshi&rsquo;s public
+  contract rules.</p>
   <a class="cta" href="https://kalshi.com/r/b01578a7-ae25-4fe8-9fa5-07d8f1c4064e?utm_campaign=referral&utm_medium=learn" rel="nofollow sponsored">Open a Kalshi account &rarr;</a>
   <p style="margin-top:16px">&copy; 2026 Oddly Exact &middot; built by
   <a href="https://github.com/copyleftdev">copyleftdev</a> &middot; MIT &middot;

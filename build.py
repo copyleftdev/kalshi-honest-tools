@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Oddly Exact — Honest Kalshi Tools static site into public/.
+"""Generate the Oddly Exact · Honest Kalshi Tools static site into public/.
 DRY: one shell + per-page bodies. No secrets, no edge logic (see CONTRIBUTING.md).
 Fee math is exact and mirrored by tests/test_fee.py."""
 import os, json
@@ -120,10 +120,10 @@ def shell(root, title, desc, body, medium):
 </header></div>
 <main class="wrap">{body}</main>
 <footer class="site"><div class="wrap">
-  <p class="disc">Some links here are Kalshi referral links; signing up through one may earn the
-  author a referral credit at no cost to you. Nothing here is a recommendation to trade &mdash;
-  trading carries real risk of loss. Figures are computed exactly; settlement text is quoted from
-  Kalshi&rsquo;s public contract rules.</p>
+  <p class="disc">Some links here are Kalshi referral links. If you sign up through one, the author
+  may get a referral credit at no cost to you. Nothing here is advice to trade, and trading can lose
+  you money. The numbers are exact, and the settlement text comes straight from Kalshi&rsquo;s public
+  contract rules.</p>
   <a class="cta" href="{cta}" rel="nofollow sponsored">Open a Kalshi account &rarr;</a>
   <p style="margin-top:16px">&copy; 2026 Oddly Exact &middot; built by
   <a href="https://github.com/copyleftdev">copyleftdev</a> &middot; MIT &middot;
@@ -186,7 +186,7 @@ def iso_scene():
     tb=['<g class="titleblock">',f'<rect x="{tx0}" y="{ty0}" width="{tx1-tx0}" height="{ty1-ty0}" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>',
         f'<line x1="{tx0}" y1="{ty0+22}" x2="{tx1}" y2="{ty0+22}" stroke="{INK}" stroke-width="1"/>',
         f'<text x="{tx0+10}" y="{ty0+15}" fill="{INK}" font-size="9.5" font-weight="700" {FNT}>ODDLY EXACT</text>',
-        f'<text class="sub" x="{tx0+10}" y="{ty0+38}" fill="{MUT}" font-size="9.5" font-weight="600" {FNT}>FIG.01 &mdash; PROBABILITY CITY</text>',
+        f'<text class="sub" x="{tx0+10}" y="{ty0+38}" fill="{MUT}" font-size="9.5" font-weight="600" {FNT}>FIG.01 &middot; PROBABILITY CITY</text>',
         f'<text class="sub" x="{tx0+10}" y="{ty0+54}" fill="{MUT}" font-size="9.5" font-weight="600" {FNT}>PROJ &middot; DIMETRIC 2:1</text>',
         f'<text class="sub" x="{tx0+10}" y="{ty0+70}" fill="{MUT}" font-size="9.5" font-weight="600" {FNT}>UNITS &middot; EXACT &cent; &middot; SCALE 1:1</text>','</g>']
     o.append(''.join(tb))
@@ -214,24 +214,25 @@ home = """
     <div class="herotext">
       <p class="eyebrow">Honest Kalshi Tools</p>
       <h1>The tools that tell you the <em>truth</em> about the odds.</h1>
-      <p class="sub">A synthetic city of probability &mdash; and the exact math to navigate it.
-      No signals, no hype: what a trade really costs, the win-rate it needs, and how a market settles.</p>
+      <p class="sub">Before you put money on a Kalshi market, it helps to know three plain things:
+      what the trade really costs after the fee, how often you have to be right to come out ahead,
+      and how the market gets decided. That&rsquo;s all these tools do. No tips, no hype.</p>
       <div class="herocta"><a class="cta" href="tools/fee-breakeven/">Open the calculator &rarr;</a>
-      <span class="scrollhint">scroll &mdash; the stack cracks open &darr;</span></div>
+      <span class="scrollhint">scroll to pull it apart &darr;</span></div>
     </div>
     <div class="scene-root" id="scene">__SCENE__</div>
   </div>
 </section>
 <div class="cards">
   <a class="card" href="tools/fee-breakeven/"><h3>Fee &amp; Breakeven Calculator</h3>
-    <p>The exact fee on any contract and the true win-rate a trade needs to pay off &mdash;
-    the number most &ldquo;strategies&rdquo; quietly skip.</p><span class="go">Open &rarr;</span></a>
+    <p>Type in a price and size, and see the real fee you pay and how often you have to win just to
+    break even. It&rsquo;s the number most &ldquo;strategies&rdquo; skip right past.</p><span class="go">Open &rarr;</span></a>
   <a class="card" href="tools/settlement/"><h3>Settlement Explainer</h3>
-    <p>In plain English: how a given market settles, and from which official source.</p>
+    <p>How a market gets decided, and who actually decides it, in plain words.</p>
     <span class="go">Open &rarr;</span></a>
   <a class="card" href="learn/how-kalshi-works/"><h3>How Kalshi Actually Works</h3>
-    <p>Fees, order types, credits &mdash; and an honest look at why the popular 85&cent;-favorite
-    bots aren&rsquo;t the free money they look like.</p><span class="go">Read &rarr;</span></a>
+    <p>How fees, orders, and bonuses really work, and why those 85&cent; &ldquo;sure thing&rdquo; bots
+    quietly lose money over time.</p><span class="go">Read &rarr;</span></a>
 </div>
 __HEROJS__
 """
@@ -241,8 +242,9 @@ home = home.replace("__SCENE__", iso_scene()).replace("__HEROJS__", HERO_JS)
 fee = """
 <section class="page">
   <h1 style="font-size:34px">Fee &amp; Breakeven Calculator</h1>
-  <p class="lead">Kalshi&rsquo;s trading fee is <span class="mono">0.07 &times; contracts &times; price &times; (1&minus;price)</span>,
-  rounded up to the next cent. Enter a trade to see the real cost and the win-rate it must clear.</p>
+  <p class="lead">Kalshi takes a small cut of every trade, and it&rsquo;s easy to forget it&rsquo;s there.
+  Put in your price and size below and you&rsquo;ll see exactly what you pay, and how often you&rsquo;d have
+  to be right just to break even.</p>
   <div class="tool">
     <div class="row">
       <div class="field"><label for="price">Price you pay (&cent;, 1&ndash;99)</label>
@@ -252,18 +254,17 @@ fee = """
     </div>
     <div class="out">
       <div class="grid">
-        <div><div class="k">Fee (this order)</div><div class="v warn" id="r_fee">&mdash;</div></div>
-        <div><div class="k">Total cost</div><div class="v" id="r_cost">&mdash;</div></div>
-        <div><div class="k">Breakeven win-rate</div><div class="v hi" id="r_be">&mdash;</div></div>
-        <div><div class="k">Fee drag</div><div class="v" id="r_drag">&mdash;</div></div>
+        <div><div class="k">Fee (this order)</div><div class="v warn" id="r_fee">&middot;</div></div>
+        <div><div class="k">Total cost</div><div class="v" id="r_cost">&middot;</div></div>
+        <div><div class="k">Breakeven win-rate</div><div class="v hi" id="r_be">&middot;</div></div>
+        <div><div class="k">Fee drag</div><div class="v" id="r_drag">&middot;</div></div>
       </div>
       <div class="note" id="r_note"></div>
     </div>
   </div>
-  <div class="callout"><b>Why breakeven matters.</b> The market price is roughly the probability the
-  market assigns. After the fee, you need a <em>higher</em> hit-rate than that just to break even &mdash;
-  every single trade, before any edge. That gap is the fee drag, and it&rsquo;s what quietly sinks
-  &ldquo;high-probability&rdquo; strategies.</div>
+  <div class="callout"><b>Why breakeven matters.</b> The price is basically the market&rsquo;s guess at
+  the odds. After the fee, you need to be right a little more often than that price just to get your
+  money back. That small gap is why buying heavy favorites over and over slowly bleeds money.</div>
 <script>
 function fee(cents, qty){
   var p = cents/100.0;                 // dollars
@@ -286,8 +287,8 @@ function recalc(){
   document.getElementById('r_be').textContent = bePct.toFixed(1)+'%';
   document.getElementById('r_drag').textContent = '+'+drag.toFixed(1)+' pts';
   document.getElementById('r_note').innerHTML =
-    'Exact fee (unrounded): <b>'+(f.raw*100).toFixed(3)+'&cent;</b> &mdash; charged rounds up to '
-    +fmt$(f.charged)+'. The market implies about <b>'+c+'%</b>; you actually need about <b>'
+    'Exact fee before rounding: <b>'+(f.raw*100).toFixed(3)+'&cent;</b>, charged rounds up to '
+    +fmt$(f.charged)+'. The price implies about <b>'+c+'%</b>; you actually need about <b>'
     +bePct.toFixed(1)+'%</b> to break even.';
 }
 ['price','qty'].forEach(function(id){document.getElementById(id).addEventListener('input',recalc);});
@@ -300,8 +301,9 @@ recalc();
 settle = """
 <section class="page">
   <h1 style="font-size:34px">Settlement Explainer</h1>
-  <p class="lead">How a market decides who wins &mdash; in plain English, quoted from Kalshi&rsquo;s
-  own contract rules. Knowing the settlement <em>source</em> is half of understanding any market.</p>
+  <p class="lead">Every market has a rule for how it&rsquo;s decided and where the final number comes
+  from. Here it is in plain words, pulled straight from Kalshi&rsquo;s own contract rules. If you only
+  check one thing before you trade, check this.</p>
   <input id="q" type="text" placeholder="Filter (e.g. bitcoin, weather, nfl)"
     style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;margin:8px 0 4px">
   <div class="slist" id="list">Loading&hellip;</div>
@@ -337,51 +339,51 @@ fetch('../../data/settlement.json').then(function(r){return r.json();}).then(fun
 learn = """
 <section class="page">
   <h1 style="font-size:34px">How Kalshi Actually Works</h1>
-  <p class="lead">A plain, no-sales-pitch walkthrough of the mechanics that decide whether you
-  make or lose money &mdash; the parts most &ldquo;strategy&rdquo; videos skip.</p>
+  <p class="lead">The handful of basics that decide whether you make or lose money on Kalshi,
+  written plainly. These are the parts the &ldquo;strategy&rdquo; videos tend to skip.</p>
 
-  <h2>Prices are probabilities</h2>
-  <p>A contract that settles to $1 if an event happens and $0 if it doesn&rsquo;t will trade near the
-  market&rsquo;s estimate of that probability. An 85&cent; price means the market thinks it&rsquo;s about
-  85% likely. That&rsquo;s the first thing to internalise: <b>the price already is the forecast.</b></p>
+  <h2>The price is the odds</h2>
+  <p>A Kalshi contract pays $1 if the thing happens and $0 if it doesn&rsquo;t. So the price is really
+  just the odds in cents. If a contract costs 85&cent;, the market is saying it&rsquo;s about 85% likely.
+  The price is already the prediction, before you do anything.</p>
 
-  <h2>Fees, and why they decide everything</h2>
-  <p>The trading fee is <span class="mono">0.07 &times; contracts &times; price &times; (1&minus;price)</span>,
-  rounded up to the next cent. It&rsquo;s biggest in the middle (near 50&cent;) and smallest near the
-  edges. Small per trade &mdash; but it sets the bar you must clear on <em>every</em> trade. Use the
-  <a href="../../tools/fee-breakeven/">fee calculator</a> to see it on a real position.</p>
+  <h2>The fee is small, but it&rsquo;s always there</h2>
+  <p>You pay a small fee on every trade. It&rsquo;s biggest on coin-flip markets near 50&cent; and shrinks
+  toward the edges. Small as it is, you have to beat it on every single trade, so it adds up when you
+  trade a lot. The <a href="../../tools/fee-breakeven/">calculator</a> shows it on a real position.
+  <span class="mono" style="color:var(--faint);font-size:13px">(fee = 0.07 &times; contracts &times; price &times; (1&minus;price), rounded up to a cent)</span></p>
 
-  <h2>Makers vs takers</h2>
-  <p>Take a resting order (cross the spread) and you&rsquo;re a <b>taker</b>. Post an order and wait to
-  be filled and you&rsquo;re a <b>maker</b>. Makers often pay lower or no fees &mdash; but they take on the
-  risk that the market moves against the order before it fills.</p>
+  <h2>Two ways to trade: maker or taker</h2>
+  <p>If you buy at a price that&rsquo;s already sitting on the board, you&rsquo;re a <b>taker</b>. If you post
+  your own price and wait for someone to meet it, you&rsquo;re a <b>maker</b>. Makers often pay lower fees,
+  sometimes none, but they take the risk that the price moves before anyone fills them.</p>
 
   <div class="myth">
-    <h3 class="s">The &ldquo;high-probability 85&cent; farmer&rdquo; trap</h3>
-    <p>A popular pitch: buy the 85&cent; favorite over and over, win ~85% of the time, collect. It
-    feels like free money. It isn&rsquo;t, and here&rsquo;s the exact reason.</p>
+    <h3 class="s">Why the 85&cent; &ldquo;sure thing&rdquo; bots lose</h3>
+    <p>You&rsquo;ll see this one everywhere: buy the 85&cent; favorite over and over, win about 85% of the
+    time, pocket the difference. It looks like free money. It isn&rsquo;t, and here&rsquo;s why.</p>
     <ul class="clean">
-      <li>At an 85&cent; price, your <b>breakeven win-rate is already ~85%</b> &mdash; by construction.
-      The price <em>is</em> the probability.</li>
-      <li>So winning 85% of the time is <b>roughly break-even before fees</b>, and the rounded fee
-      pushes it <b>negative</b>.</li>
-      <li>You win small and often, then lose big occasionally. A handful of the ~15% losses erases
-      many wins. The equity curve climbs smoothly &mdash; then drops.</li>
-      <li>High hit-rate is <b>not</b> edge. Edge is a price that&rsquo;s wrong, not a favorite that&rsquo;s
-      likely. If the price is fair, no amount of repetition creates profit.</li>
+      <li>If you pay 85&cent;, you already need to win about 85% of the time just to get your money
+      back. Remember, the price is the odds.</li>
+      <li>So winning 85% of the time barely breaks even, and the fee tips it into a loss.</li>
+      <li>You win small over and over, then take one big loss. A few of those losses wipe out a long
+      string of wins. Your balance creeps up, then drops off a cliff.</li>
+      <li>Winning often isn&rsquo;t the same as having an edge. An edge means the price is wrong. A
+      favorite being likely to win isn&rsquo;t a wrong price, and repeating a fair bet forever still earns
+      you nothing.</li>
     </ul>
-    <p>Check it yourself: put 85 into the <a href="../../tools/fee-breakeven/">calculator</a> and watch
-    the breakeven land right on top of the price.</p>
+    <p>Try it: type 85 into the <a href="../../tools/fee-breakeven/">calculator</a> and watch the
+    breakeven land right on top of the price.</p>
   </div>
 
-  <h2>Credits and bonuses aren&rsquo;t always cash</h2>
-  <p>Sign-up and referral rewards are often issued as <b>trading credits</b> with conditions &mdash;
-  you may have to trade the credited amount before it can be withdrawn. Worth having, but read what
-  &ldquo;up to $X&rdquo; actually means before counting it.</p>
+  <h2>Credits and bonuses usually aren&rsquo;t cash</h2>
+  <p>Sign-up and referral rewards normally come as trading credit, not money you can withdraw. Often
+  you have to bet that credit first before any of it can come out. Worth taking, just read what
+  &ldquo;up to $X&rdquo; really means before you count on it.</p>
 
-  <div class="callout">The honest summary: Kalshi is a well-priced market. Beating it is a research
-  problem, not a trick. These tools won&rsquo;t hand you an edge &mdash; they&rsquo;ll stop you losing to the
-  things nobody warned you about.</div>
+  <div class="callout">The honest version: Kalshi prices things pretty well. Beating it is real work,
+  not a trick. These tools won&rsquo;t hand you an edge. What they&rsquo;ll do is keep you from losing to the
+  stuff nobody bothered to explain.</div>
 </section>
 """
 
@@ -392,12 +394,12 @@ def write(path, html):
 
 os.makedirs(os.path.join(PUB, "assets"), exist_ok=True)
 open(os.path.join(PUB, "assets", "style.css"), "w").write(CSS)
-write("index.html", shell("", "Oddly Exact — Honest Kalshi Tools",
+write("index.html", shell("", "Oddly Exact · Honest Kalshi Tools",
       "Free, exact tools for understanding Kalshi: fees, breakeven, and how markets settle.", home, "home"))
-write("tools/fee-breakeven/index.html", shell("../../", "Fee & Breakeven Calculator — Oddly Exact",
+write("tools/fee-breakeven/index.html", shell("../../", "Fee & Breakeven Calculator · Oddly Exact",
       "Exact Kalshi fee and the true breakeven win-rate for any contract.", fee, "fee_calc"))
-write("tools/settlement/index.html", shell("../../", "Settlement Explainer — Oddly Exact",
+write("tools/settlement/index.html", shell("../../", "Settlement Explainer · Oddly Exact",
       "How Kalshi markets settle, in plain English, from the official contract rules.", settle, "settlement"))
-write("learn/how-kalshi-works/index.html", shell("../../", "How Kalshi Actually Works — Oddly Exact",
+write("learn/how-kalshi-works/index.html", shell("../../", "How Kalshi Actually Works · Oddly Exact",
       "Fees, makers vs takers, credits, and why 85-cent-favorite bots lose. An honest guide.", learn, "learn"))
 print("built:", *[p for p in ["index.html","tools/fee-breakeven/","tools/settlement/","learn/how-kalshi-works/","assets/style.css"]])
