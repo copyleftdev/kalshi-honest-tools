@@ -6,11 +6,11 @@ import os, json
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(ROOT, "docs")
 REF = "https://kalshi.com/r/b01578a7-ae25-4fe8-9fa5-07d8f1c4064e"
-CSS_VER = "4"
+CSS_VER = "6"
 
 CSS = """
 :root{
-  --bg:#FBFAF7; --ink:#15171C; --muted:#5B6069; --faint:#8A8F98;
+  --bg:#FBFAF7; --ink:#15171C; --muted:#5B6069; --faint:#6B7177;
   --line:#E7E3DA; --card:#FFFFFF; --accent:#0E7A57; --deep:#0A5C41; --gold:#B88314;
   --max:1040px;
 }
@@ -66,7 +66,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .sub{font-size:19px;color:#30343B;max-width:640px;margin:20px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding:30px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:block;transition:transform .12s,box-shadow .12s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(14,122,87,.10);text-decoration:none}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(21,23,28,.10);text-decoration:none}
 .card h3{margin:0 0 8px;font-size:18px;color:var(--ink)}
 .card p{margin:0;color:var(--muted);font-size:14.5px}
 .card .go{display:inline-block;margin-top:14px;color:var(--deep);font-weight:700;font-size:14px}
@@ -101,6 +101,60 @@ ul.clean{padding-left:20px}ul.clean li{margin:7px 0}
 footer.site{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 46px;color:var(--faint);font-size:13px}
 footer .disc{max-width:720px;margin:0 0 12px}
 .mono{font-family:ui-monospace,Menlo,monospace}
+
+/* ---- calculator (precision instrument) ---- */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:22px;align-items:start;margin:26px 0}
+.calc .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.ctrl{margin-bottom:24px}.ctrl:last-child{margin-bottom:0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.lab .hint{font-weight:600;letter-spacing:0;text-transform:none;color:var(--faint);font-size:12px}
+.priceval{font:800 44px/1 ui-monospace,Menlo,monospace;letter-spacing:-2px;color:var(--ink);font-variant-numeric:tabular-nums}
+.priceval .u{font-size:22px;color:var(--muted);font-weight:700;letter-spacing:0}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:#E7E3DA;margin:16px 0 6px;cursor:pointer}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 4px rgba(10,92,65,.35);cursor:grab}
+.rng::-moz-range-thumb{width:22px;height:22px;border:3px solid #fff;border-radius:50%;background:var(--accent);box-shadow:0 1px 4px rgba(10,92,65,.35);cursor:grab}
+.rng:active::-webkit-slider-thumb{cursor:grabbing}
+.rngscale{display:flex;justify-content:space-between;font:600 11px ui-monospace,Menlo,monospace;color:var(--faint)}
+.step{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:11px;overflow:hidden}
+.step button{width:44px;border:0;background:#F4F1EA;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
+.step button:hover{background:#ECE8DF}
+.step input{width:78px;height:46px;border:0;text-align:center;font:700 18px ui-monospace,Menlo,monospace;color:var(--ink);background:#fff;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.seg{display:inline-flex;background:#F0EDE6;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;font:700 13px -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--muted);padding:9px 16px;border-radius:8px;cursor:pointer;transition:background .12s,color .12s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 1px 2px rgba(0,0,0,.09)}
+.seg button[aria-pressed=false]:hover{color:var(--ink)}
+.modenote{font-size:12.5px;color:var(--faint);margin:10px 0 0;min-height:34px}
+.readout{background:#0E1A16;color:#EAF4EF;border-radius:16px;padding:26px}
+.ro-label{font-size:12px;letter-spacing:.2px;color:#9DB2A8}
+.ro-be{font:800 clamp(46px,9vw,66px)/0.95 ui-monospace,Menlo,monospace;color:#6FE3B3;letter-spacing:-3px;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.ro-drag{font:700 13px ui-monospace,Menlo,monospace;color:#F2D27A}
+.bar{width:100%;height:auto;margin:18px 0 4px}
+.bar .axis{stroke:#2C4339;stroke-width:1.5}
+.bar .ticks line{stroke:#2C4339;stroke-width:1}
+.bar .ticks text{fill:#7E988C;font:600 9px ui-monospace,Menlo,monospace}
+.bar .gap{fill:#F2D27A;opacity:.3}
+.bar .mp{fill:#6FE3B3}.bar .mb{fill:#F2D27A}
+.barlegend{display:flex;gap:16px;flex-wrap:wrap;font:600 11px ui-monospace,Menlo,monospace;color:#9DB2A8}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.ro-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;border-top:1px solid #21352D;padding-top:18px}
+.ro-grid .k{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#9DB2A8}
+.ro-grid .v{font:800 21px ui-monospace,Menlo,monospace;margin-top:4px;font-variant-numeric:tabular-nums;color:#EAF4EF}
+.ro-grid .v.warn{color:#F2D27A}.ro-grid .v.pos{color:#6FE3B3}.ro-grid .v.neg{color:#F6A192}
+.sentence{font-size:14px;line-height:1.55;color:#C6DCD1;margin:18px 0 0;border-top:1px solid #21352D;padding-top:16px}
+.curvewrap{margin:22px 0 0}
+.curve{width:100%;max-width:540px;height:auto;display:block;margin-top:6px}
+.curve .axis{stroke:#D4CFC3;stroke-width:1.2}
+.curve .para{fill:none;stroke:var(--accent);stroke-width:2}
+.curve .guide{stroke:#B88314;stroke-width:1;stroke-dasharray:3 4}
+.curve .dot{fill:#B88314;stroke:#fff;stroke-width:1.5}
+.curve .caxis{fill:var(--faint);font:600 9px ui-monospace,Menlo,monospace}
+.curvenote{font-size:13px;color:var(--muted);margin-top:12px;max-width:72ch}
+.finenote{font-size:12px;color:var(--faint);margin-top:20px;max-width:72ch}
+::selection{background:rgba(14,122,87,.22)}
+.rng:focus-visible,.seg button:focus-visible,.step input:focus-visible,.step button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.seg button{transition:none}}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
 """
 
 def shell(root, title, desc, body, medium):
@@ -239,63 +293,146 @@ __HEROJS__
 home = home.replace("__SCENE__", iso_scene()).replace("__HEROJS__", HERO_JS)
 
 # ---------- fee calculator ----------
+_pp=[]
+for _c in range(1,100):
+    _p=_c/100.0; _f=0.07*_p*(1-_p); _sx=10+(_c/100.0)*280; _sy=110-(_f/0.0175)*92
+    _pp.append((_sx,_sy))
+PARA="M"+" L".join(f"{x:.1f},{y:.1f}" for x,y in _pp)
+
 fee = """
 <section class="page">
   <h1 style="font-size:34px">Fee &amp; Breakeven Calculator</h1>
-  <p class="lead">Kalshi takes a small cut of every trade, and it&rsquo;s easy to forget it&rsquo;s there.
-  Put in your price and size below and you&rsquo;ll see exactly what you pay, and how often you&rsquo;d have
-  to be right just to break even.</p>
-  <div class="tool">
-    <div class="row">
-      <div class="field"><label for="price">Price you pay (&cent;, 1&ndash;99)</label>
-        <input id="price" type="number" min="1" max="99" step="1" value="85"></div>
-      <div class="field"><label for="qty">Contracts</label>
-        <input id="qty" type="number" min="1" step="1" value="1"></div>
-    </div>
-    <div class="out">
-      <div class="grid">
-        <div><div class="k">Fee (this order)</div><div class="v warn" id="r_fee">&middot;</div></div>
-        <div><div class="k">Total cost</div><div class="v" id="r_cost">&middot;</div></div>
-        <div><div class="k">Breakeven win-rate</div><div class="v hi" id="r_be">&middot;</div></div>
-        <div><div class="k">Fee drag</div><div class="v" id="r_drag">&middot;</div></div>
+  <p class="lead">Kalshi takes a small cut of every trade, and it's easy to forget it's there. Set
+  your trade below and watch, in real time, what you pay and how often you'd have to be right just to
+  break even.</p>
+
+  <div class="calc">
+    <div class="panel" role="group" aria-label="Your trade">
+      <div class="ctrl">
+        <div class="lab"><span id="sideLabel">Buy YES at</span><span class="hint" id="impliedHint">market odds about 85%</span></div>
+        <div class="priceval"><span id="priceBig">85</span><span class="u">&cent;</span></div>
+        <input class="rng" id="price" type="range" min="1" max="99" step="1" value="85" aria-label="Price in cents">
+        <div class="rngscale"><span>1&cent;</span><span>50&cent;</span><span>99&cent;</span></div>
       </div>
-      <div class="note" id="r_note"></div>
+      <div class="ctrl">
+        <div class="lab"><span>Contracts</span></div>
+        <div class="step">
+          <button type="button" id="qtyMinus" aria-label="One fewer contract">&minus;</button>
+          <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Number of contracts">
+          <button type="button" id="qtyPlus" aria-label="One more contract">+</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="lab"><span>Side</span></div>
+        <div class="seg" id="side" role="group" aria-label="Side">
+          <button type="button" data-side="YES" aria-pressed="true">Buy YES</button>
+          <button type="button" data-side="NO" aria-pressed="false">Buy NO</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="lab"><span>How you fill it</span></div>
+        <div class="seg" id="mode" role="group" aria-label="Fee type">
+          <button type="button" data-mode="taker" aria-pressed="true">Taker</button>
+          <button type="button" data-mode="maker" aria-pressed="false">Maker</button>
+        </div>
+        <p class="modenote" id="modeNote">Taker: you buy a price that's already sitting there and pay the fee.</p>
+      </div>
+    </div>
+
+    <div class="readout" aria-live="polite">
+      <div class="ro-label">Break even if you win this often</div>
+      <div class="ro-be"><span id="be">86.0</span>%</div>
+      <div class="ro-drag">the fee asks you to beat the price by <span id="drag">+1.0</span> points</div>
+
+      <svg class="bar" id="bar" viewBox="0 0 300 58" aria-hidden="true">
+        <line class="axis" x1="10" y1="40" x2="290" y2="40"/>
+        <g class="ticks"></g>
+        <rect class="gap" id="gap" x="0" y="36" width="0" height="8"/>
+        <g id="mPrice" transform="translate(248,0)"><polygon class="mp" points="-5,51 5,51 0,43"/></g>
+        <g id="mBe" transform="translate(251,0)"><polygon class="mb" points="-5,29 5,29 0,37"/></g>
+      </svg>
+      <div class="barlegend"><span><span class="sw" style="background:#6FE3B3"></span>your price</span><span><span class="sw" style="background:#F2D27A"></span>breakeven</span><span><span class="sw" style="background:#F2D27A;opacity:.45"></span>fee drag</span></div>
+
+      <div class="ro-grid">
+        <div><div class="k">Fee on this order</div><div class="v warn" id="fee">$0.01</div></div>
+        <div><div class="k">You put in</div><div class="v" id="cost">$0.86</div></div>
+        <div><div class="k">If you're right</div><div class="v pos" id="win">+$0.14</div></div>
+        <div><div class="k">If you're wrong</div><div class="v neg" id="lose">&minus;$0.86</div></div>
+      </div>
+      <p class="sentence" id="sentence"></p>
     </div>
   </div>
-  <div class="callout"><b>Why breakeven matters.</b> The price is basically the market&rsquo;s guess at
-  the odds. After the fee, you need to be right a little more often than that price just to get your
-  money back. That small gap is why buying heavy favorites over and over slowly bleeds money.</div>
+
+  <div class="curvewrap">
+    <div class="lab" style="margin-bottom:0;text-transform:none;letter-spacing:0;font-size:13px"><span>What the fee looks like at every price</span></div>
+    <svg class="curve" id="curve" viewBox="0 0 300 130" aria-hidden="true">
+      <line class="axis" x1="10" y1="110" x2="290" y2="110"/>
+      <line class="axis" x1="10" y1="12" x2="10" y2="110"/>
+      <path class="para" d="__PARABOLA__"/>
+      <line class="guide" id="cGuide" x1="248" y1="12" x2="248" y2="110"/>
+      <circle class="dot" id="cDot" r="4" cx="248" cy="96"/>
+      <text class="caxis" x="150" y="126" text-anchor="middle">price, 1&cent; to 99&cent;</text>
+      <text class="caxis" x="14" y="20">fee</text>
+    </svg>
+    <p class="curvenote">The fee is biggest on coin-flip markets near 50&cent; (about 1.75&cent; a contract) and
+    shrinks to almost nothing out at the edges. Your trade sits at the gold dot.</p>
+  </div>
+
+  <p class="finenote">The math is exact. Fee = 0.07 &times; contracts &times; price &times; (1 &minus; price),
+  rounded up to the next cent, the way Kalshi charges it. Maker fees vary by market and many series
+  charge makers nothing, so the Maker setting shows $0; check the specific market before you rely on it.</p>
+
 <script>
-function fee(cents, qty){
-  var p = cents/100.0;                 // dollars
-  var raw = 0.07 * qty * p * (1-p);    // exact formula, dollars
-  var charged = Math.ceil(raw*100 - 1e-9)/100;  // Kalshi rounds UP to next cent
-  return {raw:raw, charged:charged};
-}
-function fmt$(x){return '$'+x.toFixed(2);}
-function recalc(){
-  var c = Math.min(99,Math.max(1, parseInt(document.getElementById('price').value||'0',10)));
-  var q = Math.max(1, parseInt(document.getElementById('qty').value||'1',10));
-  var f = fee(c,q);
-  var p = c/100.0;
-  var cost = p*q + f.charged;              // entry outlay
-  var bePerContract = cost/q;              // break even if YES pays $1
-  var bePct = bePerContract*100;
-  var drag = bePct - c;                    // extra win-rate needed vs the price
-  document.getElementById('r_fee').textContent = fmt$(f.charged);
-  document.getElementById('r_cost').textContent = fmt$(cost);
-  document.getElementById('r_be').textContent = bePct.toFixed(1)+'%';
-  document.getElementById('r_drag').textContent = '+'+drag.toFixed(1)+' pts';
-  document.getElementById('r_note').innerHTML =
-    'Exact fee before rounding: <b>'+(f.raw*100).toFixed(3)+'&cent;</b>, charged rounds up to '
-    +fmt$(f.charged)+'. The price implies about <b>'+c+'%</b>; you actually need about <b>'
-    +bePct.toFixed(1)+'%</b> to break even.';
-}
-['price','qty'].forEach(function(id){document.getElementById(id).addEventListener('input',recalc);});
-recalc();
+(function(){
+  var S={price:85,qty:1,side:'YES',mode:'taker'}, W=280, X0=10;
+  function $(id){return document.getElementById(id);}
+  function feeCharged(c,q,mode){ if(mode==='maker') return 0; var p=c/100; var raw=0.07*q*p*(1-p); return Math.ceil(raw*100-1e-9)/100; }
+  function money(x){ return (x<0?'-$':'$')+Math.abs(x).toFixed(2); }
+  function seg(id,attr,val){ var g=$(id); Array.prototype.forEach.call(g.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-'+attr)===val?'true':'false'); }); }
+  (function(){ var g=document.querySelector('#bar .ticks'); [0,25,50,75,100].forEach(function(t){ var x=X0+(t/100)*W; g.innerHTML+='<line x1="'+x+'" y1="38" x2="'+x+'" y2="42"/><text x="'+x+'" y="54" text-anchor="middle">'+t+'</text>'; }); })();
+  function recalc(){
+    var c=S.price, q=S.qty, p=c/100;
+    var fee=feeCharged(c,q,S.mode), cost=p*q+fee, be=(cost/q)*100, drag=be-c;
+    var win=q*1-cost, lose=cost, side=S.side;
+    $('priceBig').textContent=c;
+    $('sideLabel').textContent='Buy '+side+' at';
+    $('impliedHint').textContent='market odds about '+c+'% for '+side;
+    $('be').textContent=be.toFixed(1);
+    $('drag').textContent=(drag>=0?'+':'')+drag.toFixed(1);
+    $('fee').textContent=money(fee);
+    $('cost').textContent=money(cost);
+    $('win').textContent='+'+money(win);
+    $('lose').textContent=money(-lose);
+    var pts=(Math.abs(drag-1)<0.05)?'point':'points';
+    $('sentence').innerHTML='Pay '+c+'&cent; and you need to win about <b>'+be.toFixed(1)+'%</b> of the time just to break even. The price already implies about '+c+'%, so the fee quietly asks you to beat it by <b>'+(drag>=0?'+':'')+drag.toFixed(1)+' '+pts+'</b> every single trade.';
+    var px=X0+(c/100)*W, bx=X0+(be/100)*W;
+    $('mPrice').setAttribute('transform','translate('+px.toFixed(1)+',0)');
+    $('mBe').setAttribute('transform','translate('+bx.toFixed(1)+',0)');
+    var g=$('gap'); g.setAttribute('x',Math.min(px,bx).toFixed(1)); g.setAttribute('width',Math.abs(bx-px).toFixed(1));
+    var feeD=0.07*p*(1-p), cx=X0+(c/100)*W, cy=110-(feeD/0.0175)*92;
+    $('cDot').setAttribute('cx',cx.toFixed(1)); $('cDot').setAttribute('cy',cy.toFixed(1));
+    $('cGuide').setAttribute('x1',cx.toFixed(1)); $('cGuide').setAttribute('x2',cx.toFixed(1)); $('cGuide').setAttribute('y1',cy.toFixed(1));
+    try{ history.replaceState(null,'','#p='+c+'&q='+q+'&s='+S.side+'&m='+S.mode); }catch(e){}
+  }
+  var price=$('price'); price.addEventListener('input',function(){ S.price=+price.value; recalc(); });
+  var qty=$('qty');
+  function setQty(v){ v=Math.max(1,Math.floor(v||1)); S.qty=v; qty.value=v; recalc(); }
+  qty.addEventListener('input',function(){ S.qty=Math.max(1,Math.floor(+qty.value||1)); recalc(); });
+  qty.addEventListener('blur',function(){ setQty(+qty.value); });
+  $('qtyPlus').addEventListener('click',function(){ setQty(S.qty+1); });
+  $('qtyMinus').addEventListener('click',function(){ setQty(S.qty-1); });
+  $('side').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; S.side=b.getAttribute('data-side'); seg('side','side',S.side); recalc(); });
+  $('mode').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; S.mode=b.getAttribute('data-mode'); seg('mode','mode',S.mode);
+    $('modeNote').textContent = S.mode==='maker' ? 'Maker: you post your own price and wait. Many series charge makers nothing, so this shows $0. Check the market.' : "Taker: you buy a price that's already sitting there and pay the fee."; recalc(); });
+  (function(){ var h=location.hash.replace('#',''); if(h) h.split('&').forEach(function(kv){ var a=kv.split('='); if(a[0]==='p')S.price=Math.min(99,Math.max(1,+a[1]||85)); if(a[0]==='q')S.qty=Math.max(1,+a[1]||1); if(a[0]==='s'&&(a[1]==='YES'||a[1]==='NO'))S.side=a[1]; if(a[0]==='m'&&(a[1]==='taker'||a[1]==='maker'))S.mode=a[1]; });
+    price.value=S.price; qty.value=S.qty; seg('side','side',S.side); seg('mode','mode',S.mode);
+    if(S.mode==='maker')$('modeNote').textContent='Maker: you post your own price and wait. Many series charge makers nothing, so this shows $0. Check the market.'; })();
+  recalc();
+})();
 </script>
 </section>
 """
+fee = fee.replace("__PARABOLA__", PARA)
 
 # ---------- settlement explainer ----------
 settle = """

@@ -1,6 +1,6 @@
 
 :root{
-  --bg:#FBFAF7; --ink:#15171C; --muted:#5B6069; --faint:#8A8F98;
+  --bg:#FBFAF7; --ink:#15171C; --muted:#5B6069; --faint:#6B7177;
   --line:#E7E3DA; --card:#FFFFFF; --accent:#0E7A57; --deep:#0A5C41; --gold:#B88314;
   --max:1040px;
 }
@@ -56,7 +56,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .sub{font-size:19px;color:#30343B;max-width:640px;margin:20px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding:30px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:block;transition:transform .12s,box-shadow .12s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(14,122,87,.10);text-decoration:none}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(21,23,28,.10);text-decoration:none}
 .card h3{margin:0 0 8px;font-size:18px;color:var(--ink)}
 .card p{margin:0;color:var(--muted);font-size:14.5px}
 .card .go{display:inline-block;margin-top:14px;color:var(--deep);font-weight:700;font-size:14px}
@@ -91,3 +91,57 @@ ul.clean{padding-left:20px}ul.clean li{margin:7px 0}
 footer.site{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 46px;color:var(--faint);font-size:13px}
 footer .disc{max-width:720px;margin:0 0 12px}
 .mono{font-family:ui-monospace,Menlo,monospace}
+
+/* ---- calculator (precision instrument) ---- */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:22px;align-items:start;margin:26px 0}
+.calc .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.ctrl{margin-bottom:24px}.ctrl:last-child{margin-bottom:0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.lab .hint{font-weight:600;letter-spacing:0;text-transform:none;color:var(--faint);font-size:12px}
+.priceval{font:800 44px/1 ui-monospace,Menlo,monospace;letter-spacing:-2px;color:var(--ink);font-variant-numeric:tabular-nums}
+.priceval .u{font-size:22px;color:var(--muted);font-weight:700;letter-spacing:0}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:#E7E3DA;margin:16px 0 6px;cursor:pointer}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 4px rgba(10,92,65,.35);cursor:grab}
+.rng::-moz-range-thumb{width:22px;height:22px;border:3px solid #fff;border-radius:50%;background:var(--accent);box-shadow:0 1px 4px rgba(10,92,65,.35);cursor:grab}
+.rng:active::-webkit-slider-thumb{cursor:grabbing}
+.rngscale{display:flex;justify-content:space-between;font:600 11px ui-monospace,Menlo,monospace;color:var(--faint)}
+.step{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:11px;overflow:hidden}
+.step button{width:44px;border:0;background:#F4F1EA;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
+.step button:hover{background:#ECE8DF}
+.step input{width:78px;height:46px;border:0;text-align:center;font:700 18px ui-monospace,Menlo,monospace;color:var(--ink);background:#fff;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.seg{display:inline-flex;background:#F0EDE6;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;font:700 13px -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--muted);padding:9px 16px;border-radius:8px;cursor:pointer;transition:background .12s,color .12s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 1px 2px rgba(0,0,0,.09)}
+.seg button[aria-pressed=false]:hover{color:var(--ink)}
+.modenote{font-size:12.5px;color:var(--faint);margin:10px 0 0;min-height:34px}
+.readout{background:#0E1A16;color:#EAF4EF;border-radius:16px;padding:26px}
+.ro-label{font-size:12px;letter-spacing:.2px;color:#9DB2A8}
+.ro-be{font:800 clamp(46px,9vw,66px)/0.95 ui-monospace,Menlo,monospace;color:#6FE3B3;letter-spacing:-3px;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.ro-drag{font:700 13px ui-monospace,Menlo,monospace;color:#F2D27A}
+.bar{width:100%;height:auto;margin:18px 0 4px}
+.bar .axis{stroke:#2C4339;stroke-width:1.5}
+.bar .ticks line{stroke:#2C4339;stroke-width:1}
+.bar .ticks text{fill:#7E988C;font:600 9px ui-monospace,Menlo,monospace}
+.bar .gap{fill:#F2D27A;opacity:.3}
+.bar .mp{fill:#6FE3B3}.bar .mb{fill:#F2D27A}
+.barlegend{display:flex;gap:16px;flex-wrap:wrap;font:600 11px ui-monospace,Menlo,monospace;color:#9DB2A8}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.ro-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;border-top:1px solid #21352D;padding-top:18px}
+.ro-grid .k{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#9DB2A8}
+.ro-grid .v{font:800 21px ui-monospace,Menlo,monospace;margin-top:4px;font-variant-numeric:tabular-nums;color:#EAF4EF}
+.ro-grid .v.warn{color:#F2D27A}.ro-grid .v.pos{color:#6FE3B3}.ro-grid .v.neg{color:#F6A192}
+.sentence{font-size:14px;line-height:1.55;color:#C6DCD1;margin:18px 0 0;border-top:1px solid #21352D;padding-top:16px}
+.curvewrap{margin:22px 0 0}
+.curve{width:100%;max-width:540px;height:auto;display:block;margin-top:6px}
+.curve .axis{stroke:#D4CFC3;stroke-width:1.2}
+.curve .para{fill:none;stroke:var(--accent);stroke-width:2}
+.curve .guide{stroke:#B88314;stroke-width:1;stroke-dasharray:3 4}
+.curve .dot{fill:#B88314;stroke:#fff;stroke-width:1.5}
+.curve .caxis{fill:var(--faint);font:600 9px ui-monospace,Menlo,monospace}
+.curvenote{font-size:13px;color:var(--muted);margin-top:12px;max-width:72ch}
+.finenote{font-size:12px;color:var(--faint);margin-top:20px;max-width:72ch}
+::selection{background:rgba(14,122,87,.22)}
+.rng:focus-visible,.seg button:focus-visible,.step input:focus-visible,.step button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.seg button{transition:none}}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
