@@ -4,8 +4,9 @@
 *.key
 *.pem
 creds*
-*secret*
-*credentials*
+*.secret
+secrets.*
+credentials.*
 
 # os / editor
 .DS_Store

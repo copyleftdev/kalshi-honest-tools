@@ -1,0 +1,22 @@
+name: no-secrets-no-edge
+on: [push, pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail on secrets or edge logic in the public repo
+        run: |
+          set -e
+          # credential / key patterns
+          if grep -rInE -- '-----BEGIN (RSA|EC|OPENSSH|PRIVATE) KEY-----|KALSHI_.*(KEY|SECRET)|api[_-]?secret' \
+             --include='*.html' --include='*.js' --include='*.css' --include='*.json' \
+             --include='*.py' --include='*.md' --include='*.yml' . ; then
+            echo "::error::credential pattern found — must not be in this public repo"; exit 1
+          fi
+          # edge-logic terms that must stay private
+          if grep -rInE -- 'toxicity|capturable[_-]?share|maker_quote|brti_recon|opportunity[_-]?screen' \
+             --include='*.html' --include='*.js' --include='*.py' . ; then
+            echo "::error::edge-logic term found — belongs in a private repo (see CONTRIBUTING.md)"; exit 1
+          fi
+          echo "clean: no secrets, no edge logic."
