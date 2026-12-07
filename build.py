@@ -6,6 +6,7 @@ import os, json
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(ROOT, "docs")
 REF = "https://kalshi.com/r/b01578a7-ae25-4fe8-9fa5-07d8f1c4064e"
+CSS_VER = "4"
 
 CSS = """
 :root{
@@ -110,7 +111,7 @@ def shell(root, title, desc, body, medium):
     return f"""<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={CSS_VER}">
 </head><body>
 <div class="accentbar"></div>
 <div class="wrap"><header class="site">
@@ -135,56 +136,59 @@ def iso_scene():
     ox,oy = 300,345
     def s(x,y,z): return (ox+(x-y)*W, oy+(x+y)*H - z*ZH)
     def poly(pts): return "M"+" L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in pts)+" Z"
-    def box(x0,x1,y0,y1,z0,z1,cls):
+    INK="#15171C"; MUT="#5B6069"; FNT='font-family="ui-monospace,Menlo,monospace"'
+    def box(x0,x1,y0,y1,z0,z1,cls,fills,stroke,sw):
+        ft,fl,fr=fills
         top=[s(x0,y0,z1),s(x1,y0,z1),s(x1,y1,z1),s(x0,y1,z1)]
         right=[s(x1,y0,z0),s(x1,y1,z0),s(x1,y1,z1),s(x1,y0,z1)]
         left=[s(x0,y1,z0),s(x1,y1,z0),s(x1,y1,z1),s(x0,y1,z1)]
-        return (f'<path class="{cls} f-left" d="{poly(left)}"/>'
-                f'<path class="{cls} f-right" d="{poly(right)}"/>'
-                f'<path class="{cls} f-top" d="{poly(top)}"/>')
+        return (f'<path class="{cls} f-left" fill="{fl}" stroke="{stroke}" stroke-width="{sw}" d="{poly(left)}"/>'
+                f'<path class="{cls} f-right" fill="{fr}" stroke="{stroke}" stroke-width="{sw}" d="{poly(right)}"/>'
+                f'<path class="{cls} f-top" fill="{ft}" stroke="{stroke}" stroke-width="{sw}" d="{poly(top)}"/>')
     o=['<svg class="iso" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">','<g class="float">']
     gmin,gmax=-3,4
     gl=[]
     for gx in range(gmin,gmax+1):
-        a=s(gx,gmin,0); b=s(gx,gmax,0); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>')
+        a=s(gx,gmin,0); b=s(gx,gmax,0); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#D9D4C8" stroke-width="1"/>')
     for gy in range(gmin,gmax+1):
-        a=s(gmin,gy,0); b=s(gmax,gy,0); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>')
+        a=s(gmin,gy,0); b=s(gmax,gy,0); gl.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#D9D4C8" stroke-width="1"/>')
     o.append('<g class="grid">'+''.join(gl)+'</g>')
     av=[(s(gmin,0,0),s(gmax,0,0)),(s(0,gmin,0),s(0,gmax,0))]
-    o.append('<g class="avenues">'+''.join(f'<line class="flow" x1="{p[0][0]:.1f}" y1="{p[0][1]:.1f}" x2="{p[1][0]:.1f}" y2="{p[1][1]:.1f}"/>' for p in av)+'</g>')
-    o.append('<g class="beads">'+''.join(f'<circle class="bead" r="2.6"><animateMotion dur="3.2s" repeatCount="indefinite" path="M{p[0][0]:.1f},{p[0][1]:.1f} L{p[1][0]:.1f},{p[1][1]:.1f}"/></circle>' for p in av)+'</g>')
+    o.append('<g class="avenues">'+''.join(f'<line class="flow" x1="{p[0][0]:.1f}" y1="{p[0][1]:.1f}" x2="{p[1][0]:.1f}" y2="{p[1][1]:.1f}" stroke="#2BB488" stroke-width="1.4" stroke-dasharray="3 9"/>' for p in av)+'</g>')
+    o.append('<g class="beads">'+''.join(f'<circle class="bead" r="2.6" fill="#0E7A57"><animateMotion dur="3.2s" repeatCount="indefinite" path="M{p[0][0]:.1f},{p[0][1]:.1f} L{p[1][0]:.1f},{p[1][1]:.1f}"/></circle>' for p in av)+'</g>')
     sky=[(-3,-2,2.4),(-2,2,1.2),(2,-3,1.7),(3,-1,2.8),(2,3,1.1),(-3,3,1.5),(4,1,2.1)]
     sky.sort(key=lambda t:(t[0]+t[1]))
-    o.append(''.join('<g class="sky">'+box(gx,gx+1,gy,gy+1,0,h,"skbox")+'</g>' for gx,gy,h in sky))
+    o.append(''.join('<g class="sky">'+box(gx,gx+1,gy,gy+1,0,h,"skbox",("#FFFFFF","#F1EFE9","#E6E2D9"),"#B4AEA1",1)+'</g>' for gx,gy,h in sky))
     hx0,hx1,hy0,hy1=-0.1,1.1,-0.1,1.1
     K,th=5,0.62
-    o.append('<g class="stack">'+''.join(f'<g class="slab" style="--i:{i}">'+box(hx0,hx1,hy0,hy1,i*th,i*th+th*0.8,"hx")+'</g>' for i in range(K))+'</g>')
+    o.append('<g class="stack">'+''.join(f'<g class="slab" style="--i:{i}">'+box(hx0,hx1,hy0,hy1,i*th,i*th+th*0.8,"hx",("#E9F8F1","#C6EBDC","#A6DEC9"),"#0A5C41",1.3)+'</g>' for i in range(K))+'</g>')
     bx,by=s(hx0,hy1,0); topz=K*th; xr=bx-46; topy=by-topz*ZH
-    zc=[f'<line x1="{xr:.1f}" y1="{by:.1f}" x2="{xr:.1f}" y2="{topy:.1f}"/>']
+    zc=[f'<line x1="{xr:.1f}" y1="{by:.1f}" x2="{xr:.1f}" y2="{topy:.1f}" stroke="{INK}" stroke-width="1"/>']
     for frac,lab in [(0,"0"),(0.25,"25"),(0.5,"50"),(0.75,"75"),(1,"100")]:
         ty=by-frac*topz*ZH
-        zc.append(f'<line x1="{xr-5:.1f}" y1="{ty:.1f}" x2="{xr:.1f}" y2="{ty:.1f}"/>')
-        zc.append(f'<text x="{xr-8:.1f}" y="{ty+3.5:.1f}" text-anchor="end">{lab}</text>')
-    zc.append(f'<text class="axislabel" x="{xr-8:.1f}" y="{topy-12:.1f}" text-anchor="end">P %</text>')
+        zc.append(f'<line x1="{xr-5:.1f}" y1="{ty:.1f}" x2="{xr:.1f}" y2="{ty:.1f}" stroke="{INK}" stroke-width="1"/>')
+        zc.append(f'<text x="{xr-8:.1f}" y="{ty+3.5:.1f}" text-anchor="end" fill="{MUT}" font-size="10" {FNT}>{lab}</text>')
+    zc.append(f'<text class="axislabel" x="{xr-8:.1f}" y="{topy-12:.1f}" text-anchor="end" fill="{MUT}" font-size="10" font-weight="700" {FNT}>P %</text>')
     o.append('<g class="tick">'+''.join(zc)+'</g>')
     def anno(zz,label,em=False):
         px,py=s(hx1,hy0,zz); lx=px+70
+        col="#0A5C41" if em else INK; wt="700" if em else "600"
         cls=' class="em"' if em else ''
-        return (f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{lx-6:.1f}" y2="{py:.1f}"/>'
-                f'<circle class="bead" cx="{px:.1f}" cy="{py:.1f}" r="2.3"/>'
-                f'<text{cls} x="{lx:.1f}" y="{py+3.5:.1f}">{label}</text>')
+        return (f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{lx-6:.1f}" y2="{py:.1f}" stroke="{INK}" stroke-width="1"/>'
+                f'<circle class="bead" cx="{px:.1f}" cy="{py:.1f}" r="2.3" fill="#0E7A57"/>'
+                f'<text{cls} x="{lx:.1f}" y="{py+3.5:.1f}" fill="{col}" font-size="11" font-weight="{wt}" {FNT}>{label}</text>')
     an=[anno(K*th-0.2,"100% &middot; settles YES $1.00"),
         anno(K*th*0.5,"PRICE = PROBABILITY",em=True),
         anno(0.3,"0% &middot; settles NO $0.00")]
     o.append('<g class="anno">'+''.join(an)+'</g>')
     o.append('</g>')
     tx0,ty0,tx1,ty1=372,382,596,470
-    tb=['<g class="titleblock">',f'<rect x="{tx0}" y="{ty0}" width="{tx1-tx0}" height="{ty1-ty0}"/>',
-        f'<line x1="{tx0}" y1="{ty0+22}" x2="{tx1}" y2="{ty0+22}"/>',
-        f'<text x="{tx0+10}" y="{ty0+15}">ODDLY EXACT</text>',
-        f'<text class="sub" x="{tx0+10}" y="{ty0+38}">FIG.01 &mdash; PROBABILITY CITY</text>',
-        f'<text class="sub" x="{tx0+10}" y="{ty0+54}">PROJ &middot; DIMETRIC 2:1</text>',
-        f'<text class="sub" x="{tx0+10}" y="{ty0+70}">UNITS &middot; EXACT &cent; &middot; SCALE 1:1</text>','</g>']
+    tb=['<g class="titleblock">',f'<rect x="{tx0}" y="{ty0}" width="{tx1-tx0}" height="{ty1-ty0}" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>',
+        f'<line x1="{tx0}" y1="{ty0+22}" x2="{tx1}" y2="{ty0+22}" stroke="{INK}" stroke-width="1"/>',
+        f'<text x="{tx0+10}" y="{ty0+15}" fill="{INK}" font-size="9.5" font-weight="700" {FNT}>ODDLY EXACT</text>',
+        f'<text class="sub" x="{tx0+10}" y="{ty0+38}" fill="{MUT}" font-size="9.5" font-weight="600" {FNT}>FIG.01 &mdash; PROBABILITY CITY</text>',
+        f'<text class="sub" x="{tx0+10}" y="{ty0+54}" fill="{MUT}" font-size="9.5" font-weight="600" {FNT}>PROJ &middot; DIMETRIC 2:1</text>',
+        f'<text class="sub" x="{tx0+10}" y="{ty0+70}" fill="{MUT}" font-size="9.5" font-weight="600" {FNT}>UNITS &middot; EXACT &cent; &middot; SCALE 1:1</text>','</g>']
     o.append(''.join(tb))
     o.append('</svg>')
     return ''.join(o)
